@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="CareerCompass AI - Resume analysis, skill gap detection and career guidance.">
+
+    <title>CareerCompass AI | Smart Resume Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        CareerCompass <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#analyzer">Analyzer</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#account">Account</a>
+    </nav>
+
+    <button id="logoutBtn"
+        class="btn btn-outline hidden"
+        type="button">
+        Logout
+    </button>
+
+</header>
+
+
+<main>
+
+    <!-- ================= HOME ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                AI-POWERED CAREER GUIDANCE
+            </p>
+
+            <h1>
+                Build Your Future with
+                <span>CareerCompass AI</span>
+            </h1>
+
+            <p>
+                Analyze your resume, discover your skills,
+                identify skill gaps and explore career opportunities.
+            </p>
+
+            <a href="#analyzer" class="btn">
+                Analyze My Resume
+            </a>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="hero-icon">✦</div>
+
+            <h2>Your Career Journey Starts Here</h2>
+
+            <p>
+                Discover your potential. Improve your skills.
+                Move forward with confidence.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features">
+
+        <article class="feature-card">
+
+            <div class="feature-icon">📄</div>
+
+            <h3>Resume Analysis</h3>
+
+            <p>
+                Upload your PDF resume and extract your technical skills.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">🎯</div>
+
+            <h3>Career Matching</h3>
+
+            <p>
+                Find career roles that match your current skills.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">📈</div>
+
+            <h3>Skill Gap Analysis</h3>
+
+            <p>
+                Understand your matched and missing skills.
+            </p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ================= ACCOUNT ================= -->
+
+    <section class="section" id="account">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">YOUR ACCOUNT</p>
+
+            <h2>Login or Create Account</h2>
+
+            <p>
+                Sign in to save and view your career reports.
+            </p>
+
+        </div>
+
+
+        <div class="account-grid">
+
+            <!-- REGISTER -->
+
+            <form id="registerForm" class="panel">
+
+                <h3>Create Account</h3>
+
+                <label for="registerUsername">
+                    Username
+                </label>
+
+                <input
+                    id="registerUsername"
+                    type="text"
+                    minlength="3"
+                    maxlength="30"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <label for="registerPassword">
+                    Password
+                </label>
+
+                <input
+                    id="registerPassword"
+                    type="password"
+                    minlength="8"
+                    maxlength="128"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    required
+                >
+
+
+                <button class="btn full" type="submit">
+                    Register
+                </button>
+
+                <p id="registerMessage"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <form id="loginForm" class="panel">
+
+                <h3>Welcome Back</h3>
+
+                <label for="loginUsername">
+                    Username
+                </label>
+
+                <input
+                    id="loginUsername"
+                    type="text"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <label for="loginPassword">
+                    Password
+                </label>
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <button class="btn full" type="submit">
+                    Login
+                </button>
+
+                <p id="loginMessage"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+                <p id="userStatus" class="user-status">
+                    Not logged in
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESUME ANALYZER ================= -->
+
+    <section class="section analyzer-section" id="analyzer">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">SMART RESUME ANALYZER</p>
+
+            <h2>Analyze Your Resume</h2>
+
+            <p>
+                Upload a text-based PDF and select your target career.
+            </p>
+
+        </div>
+
+
+        <div class="panel analyzer-panel">
+
+            <form id="analyzeForm">
+
+                <label for="careerRole">
+                    Select Career Role
+                </label>
+
+                <select id="careerRole" required>
+
+                    <option value="AI/ML Engineer">
+                        AI/ML Engineer
+                    </option>
+
+                    <option value="Full Stack Developer">
+                        Full Stack Developer
+                    </option>
+
+                    <option value="Data Scientist">
+                        Data Scientist
+                    </option>
+
+                    <option value="Python Developer">
+                        Python Developer
+                    </option>
+
+                </select>
+
+
+                <label for="resumeFile">
+                    Upload Resume (PDF)
+                </label>
+
+                <input
+                    id="resumeFile"
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <p class="helper">
+                    Maximum file size: 10 MB.
+                    Scanned image-only PDFs may not work.
+                </p>
+
+
+                <button
+                    id="analyzeBtn"
+                    class="btn full"
+                    type="submit">
+                    Analyze Resume
+                </button>
+
+                <p id="analyzeMessage"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESULTS ================= -->
+
+    <section class="section hidden" id="resultsSection">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">YOUR ANALYSIS</p>
+
+            <h2>Resume Analysis Results</h2>
+
+            <p id="resultRole"></p>
+
+        </div>
+
+
+        <!-- SKILL COVERAGE AND EXTRACTED SKILLS -->
+
+        <div class="result-summary">
+
+            <div class="panel score-panel">
+
+                <p>Skill Coverage</p>
+
+                <div class="score" id="coverageScore">
+                    0%
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Skill coverage"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div id="coverageBar"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <p class="result-label">
+                    Extracted Skills
+                </p>
+
+                <div id="extractedSkills"
+                    class="skill-list">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MATCHED AND MISSING SKILLS -->
+
+        <div class="result-grid">
+
+            <div class="panel">
+
+                <h3>Matched Skills</h3>
+
+                <div id="matchedSkills"
+                    class="skill-list">
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Missing Skills</h3>
+
+                <div id="missingSkills"
+                    class="skill-list">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAREER RECOMMENDATIONS -->
+
+        <div class="panel recommendation-panel">
+
+            <h3>Career Recommendations</h3>
+
+            <div id="recommendations"></div>
+
+        </div>
+
+
+        <!-- ================= CAREER ROADMAP ================= -->
+
+        <div class="panel roadmap-section"
+            id="skillRoadmap">
+
+            <div class="roadmap-heading">
+
+                <p class="eyebrow">
+                    YOUR LEARNING JOURNEY
+                </p>
+
+                <h2>Your Career Roadmap</h2>
+
+                <p>
+                    Follow these personalized steps to improve
+                    your skills and move towards your career goal.
+                </p>
+
+            </div>
+
+
+            <div id="roadmapContent">
+
+                <p class="muted">
+                    Analyze your resume to generate your career roadmap.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE REPORT -->
+
+        <button
+            id="saveReportBtn"
+            class="btn"
+            type="button">
+
+            Save This Report
+
+        </button>
+
+        <p id="saveMessage"
+            class="message"
+            aria-live="polite">
+        </p>
+
+    </section>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="section" id="dashboard">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">YOUR PROGRESS</p>
+
+            <h2>Career Dashboard</h2>
+
+            <p>
+                View the reports saved in your account.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="dashboard-header">
+
+                <h3>Saved Reports</h3>
+
+                <button
+                    id="loadReportsBtn"
+                    class="btn btn-outline"
+                    type="button">
+
+                    Refresh Reports
+
+                </button>
+
+            </div>
+
+
+            <div id="reportsList">
+
+                <p class="muted">
+                    Log in to view your saved reports.
+                </p>
+
+            </div>
+
+
+            <p id="reportsMessage"
+                class="message"
+                aria-live="polite">
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="logo">
+        CareerCompass <span>AI</span>
+    </div>
+
+    <p>
+        Helping you discover your skills and navigate
+        your career journey.
+    </p>
+
+    <p class="copyright">
+        © 2026 CareerCompass AI. Educational project.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
